@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TripEase — discover destinations and plan your next getaway.">
+  <title>TripEase — Find your next escape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="TripEase home"><span class="brand-mark">✦</span> trip<span>ease</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a class="active" href="#home">Home</a><a href="#destinations">Destinations</a><a href="#stays">Stays</a><a href="#why">Why TripEase</a>
+    </nav>
+    <div class="header-actions"><button class="text-button" id="myBookingsBtn">My bookings <span id="bookingCount" class="count">0</span></button><a class="nav-cta" href="#search">Plan a trip <span>↗</span></a></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow light">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1>Find your place<br>in the <em>world.</em></h1>
+        <p class="hero-copy">Thoughtful stays, unforgettable places, and easier ways to get away.</p>
+        <a class="hero-link" href="#search">Start exploring <span>↓</span></a>
+      </div>
+      <div class="hero-note"><span class="note-line"></span><span>MAKE ROOM FOR WONDER</span></div>
+    </section>
+
+    <section class="search-wrap" id="search" aria-label="Search stays">
+      <form class="search-panel" id="searchForm">
+        <label class="search-field"><span class="field-icon">⌖</span><span class="field-copy"><small>DESTINATION</small><input id="destinationInput" type="text" placeholder="Where do you want to go?" autocomplete="off"></span></label>
+        <label class="search-field"><span class="field-icon">▦</span><span class="field-copy"><small>CHECK IN</small><input id="checkIn" type="date" required></span></label>
+        <label class="search-field"><span class="field-icon">▦</span><span class="field-copy"><small>CHECK OUT</small><input id="checkOut" type="date" required></span></label>
+        <label class="search-field guests-field"><span class="field-icon">♙</span><span class="field-copy"><small>GUESTS</small><select id="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5+ guests</option></select></span></label>
+        <button class="search-button" type="submit">Search stays <span>↗</span></button>
+      </form>
+      <p class="search-hint" id="searchMessage">Popular searches: Goa · Bali · Kyoto · Swiss Alps</p>
+    </section>
+
+    <section class="section destinations-section" id="destinations">
+      <div class="section-heading">
+        <div><p class="eyebrow">A WORLD OF POSSIBILITIES</p><h2>Places worth <em>the journey.</em></h2></div>
+        <a class="subtle-link" href="#stays">Explore all stays <span>↗</span></a>
+      </div>
+      <div class="destination-grid">
+        <button class="destination-card destination-large" data-destination="Bali"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85" alt="Bali tropical temple and lush landscape"><span class="destination-overlay"></span><span class="destination-info"><small>INDONESIA</small><strong>Bali</strong><span>Island calm, endless colour</span></span><span class="round-arrow">↗</span></button>
+        <button class="destination-card" data-destination="Amalfi Coast"><img src="https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=900&q=85" alt="Colourful coastal village"><span class="destination-overlay"></span><span class="destination-info"><small>ITALY</small><strong>Amalfi Coast</strong><span>Sun-soaked slow living</span></span><span class="round-arrow">↗</span></button>
+        <button class="destination-card" data-destination="Kyoto"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85" alt="Traditional Kyoto street"><span class="destination-overlay"></span><span class="destination-info"><small>JAPAN</small><strong>Kyoto</strong><span>Tradition in every detail</span></span><span class="round-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="section stays-section" id="stays">
+      <div class="section-heading stays-heading">
+        <div><p class="eyebrow">STAY SOMEWHERE SPECIAL</p><h2>Handpicked <em>for you.</em></h2><p class="section-intro">A few places that make getting away feel even better.</p></div>
+        <div class="stay-controls"><label class="filter-label" for="sortSelect">SORT BY</label><select id="sortSelect"><option value="recommended">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select></div>
+      </div>
+      <div class="filter-row"><button class="filter-chip selected" data-filter="all">All stays</button><button class="filter-chip" data-filter="beach">Beach</button><button class="filter-chip" data-filter="city">City</button><button class="filter-chip" data-filter="nature">Nature</button><span class="results-count" id="resultsCount">6 stays</span></div>
+      <div class="stay-grid" id="stayGrid"></div>
+    </section>
+
+    <section class="quote-section" id="why"><div class="quote-mark">“</div><p>Travel is not just about the places you see.<br>It's about how they make you <em>feel.</em></p><span>THE TRIPEASE WAY</span></section>
+
+    <section class="newsletter section">
+      <div><p class="eyebrow">A LITTLE INSPIRATION, IN YOUR INBOX</p><h2>Good trips start<br>with <em>good ideas.</em></h2></div>
+      <form id="newsletterForm" class="newsletter-form"><label for="emailInput">Get our occasional travel notes</label><div class="email-row"><input id="emailInput" type="email" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">→</button></div><small id="newsletterMessage">No spam. Just places worth dreaming about.</small></form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">✦</span> trip<span>ease</span></a><p>Make room for wonder.</p><span>© <span id="year"></span> TripEase. Demo project for portfolio use.</span></footer>
+
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <p class="eyebrow">YOUR NEXT GETAWAY</p><h2 id="modalTitle">Reserve your stay.</h2>
+      <div id="modalDetails" class="modal-details"></div>
+      <form id="bookingForm" class="booking-form">
+        <label>Full name<input id="guestName" type="text" placeholder="Enter your name" required></label>
+        <label>Email address<input id="guestEmail" type="email" placeholder="you@example.com" required></label>
+        <label>Guests<select id="bookingGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <button class="primary-button" type="submit">Confirm demo booking <span>↗</span></button>
+        <small>This is a frontend demo. No payment will be collected.</small>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="bookingsModal" aria-hidden="true">
+    <section class="modal bookings-modal" role="dialog" aria-modal="true" aria-labelledby="bookingsTitle">
+      <button class="modal-close" id="closeBookings" aria-label="Close">×</button>
+      <p class="eyebrow">YOUR TRAVEL PLANS</p><h2 id="bookingsTitle">My bookings.</h2><div id="bookingsList" class="bookings-list"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
